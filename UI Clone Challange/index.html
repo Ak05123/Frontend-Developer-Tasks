@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.ico" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 111 30" class="netflix-logo" aria-label="Netflix">
+        <path d="M105.06 0l-8.4 24.27L88.26 0H79.2l12.6 30-12.6 30h9.06l8.4-24.27L104.66 60h9.06L101.12 30 113.72 0h-8.66zM66.6 0v60h8.4V0H66.6zM37.8 0v60h8.4V36.9L58.8 60h9.9L52.5 33.6 67.2 0h-9.9L46.2 23.1V0H37.8zM0 0v60h8.4V8.4L18.9 60h7.56L36.96 8.4V60h8.4V0H33.6L22.68 43.2 11.76 0H0z" fill="#E50914"/>
+      </svg>
+    </a>
+    <div class="nav-right">
+      <select class="lang-select">
+        <option>English</option>
+        <option>हिन्दी</option>
+      </select>
+      <a href="#" class="btn-signin">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Unlimited movies, TV shows, and more</h1>
+      <p>Watch anywhere. Cancel anytime.</p>
+      <p class="hero-sub">Ready to watch? Enter your email to create or restart your membership.</p>
+      <div class="hero-form">
+        <input type="email" placeholder="Email address" />
+        <button class="btn-getstarted">Get Started <span>›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TRENDING ROW ── -->
+  <section class="content-section">
+    <h2>Trending Now</h2>
+    <div class="row-wrap">
+      <button class="row-arrow left" data-target="row1">‹</button>
+      <div class="card-row" id="row1">
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/1E5baAaEse26fej7uHcjOgEE2t2.jpg')"><div class="card-info"><p>Stranger Things</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/56v2KjBlU4XaOv9rVYEQypROD7P.jpg')"><div class="card-info"><p>Breaking Bad</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/q719jXXEzOoYaps6babgKnONONX.jpg')"><div class="card-info"><p>The Crown</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg')"><div class="card-info"><p>Ozark</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/gKG5QGz5Ngf8fgWpBsWtlg5L2SF.jpg')"><div class="card-info"><p>Dark</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg')"><div class="card-info"><p>Money Heist</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/xwSMaHOBHx8Y8JQMeiqAkMBFMsL.jpg')"><div class="card-info"><p>Squid Game</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/ggFHVNu6YYI5L9pCfOacjizRGt.jpg')"><div class="card-info"><p>Wednesday</p></div></div>
+      </div>
+      <button class="row-arrow right" data-target="row1">›</button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FEATURE BLOCKS ── -->
+  <section class="feature">
+    <div class="feature-text">
+      <h2>Enjoy on your TV</h2>
+      <p>Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p>
+    </div>
+    <div class="feature-media">
+      <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="TV" />
+      <div class="tv-video-wrap">
+        <video autoplay muted loop playsinline>
+          <source src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-0819.m4v" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── POPULAR ROW ── -->
+  <section class="content-section">
+    <h2>Popular on Netflix</h2>
+    <div class="row-wrap">
+      <button class="row-arrow left" data-target="row2">‹</button>
+      <div class="card-row" id="row2">
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg')"><div class="card-info"><p>The Witcher</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/49WJfeN0moxb9IPfGn8AIqMGskD.jpg')"><div class="card-info"><p>Bridgerton</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/lXS60geme1LlEob5Wgvj3KilClA.jpg')"><div class="card-info"><p>Narcos</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/ooBGRQBdbGzBxAVfExiO8r7kloA.jpg')"><div class="card-info"><p>Peaky Blinders</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg')"><div class="card-info"><p>Mindhunter</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/8Xs20y8gFR0W9u8Yy9NKdpZtSu7.jpg')"><div class="card-info"><p>Lupin</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/jtnfNzqZwN4E32FGGxx1YZaBWWf.jpg')"><div class="card-info"><p>Emily in Paris</p></div></div>
+        <div class="card" style="--bg:url('https://image.tmdb.org/t/p/w300/9PFonBhy4cQy7Jz20NpMygczOkv.jpg')"><div class="card-info"><p>Cobra Kai</p></div></div>
+      </div>
+      <button class="row-arrow right" data-target="row2">›</button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FEATURE 2 ── -->
+  <section class="feature reverse">
+    <div class="feature-text">
+      <h2>Download your shows to watch offline</h2>
+      <p>Save your favourites easily and always have something to watch.</p>
+    </div>
+    <div class="feature-media download-img">
+      <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg" alt="Mobile" />
+      <div class="download-card">
+        <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/boxshot.png" alt="Stranger Things" />
+        <div class="download-info">
+          <p>Stranger Things</p>
+          <span>Downloading...</span>
+        </div>
+        <div class="download-anim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0071eb" stroke-width="2"><path d="M12 2v14M5 9l7 7 7-7"/><path d="M3 21h18"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FEATURE 3 ── -->
+  <section class="feature">
+    <div class="feature-text">
+      <h2>Watch everywhere</h2>
+      <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+    </div>
+    <div class="feature-media">
+      <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/device-pile.png" alt="Devices" />
+      <div class="devices-video-wrap">
+        <video autoplay muted loop playsinline>
+          <source src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-devices.m4v" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FAQ ── -->
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">What is Netflix? <span>+</span></button>
+        <div class="faq-a">Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries, and more on thousands of internet-connected devices.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How much does Netflix cost? <span>+</span></button>
+        <div class="faq-a">Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Where can I watch? <span>+</span></button>
+        <div class="faq-a">Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do I cancel? <span>+</span></button>
+        <div class="faq-a">Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees – start or stop your account anytime.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is Netflix good for kids? <span>+</span></button>
+        <div class="faq-a">The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and movies in their own space.</div>
+      </div>
+    </div>
+    <div class="hero-form" style="margin-top:40px">
+      <input type="email" placeholder="Email address" />
+      <button class="btn-getstarted">Get Started <span>›</span></button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-contact">Questions? <a href="#">Call 000-800-919-1694</a></p>
+      <div class="footer-links">
+        <a href="#">FAQ</a><a href="#">Help Centre</a><a href="#">Account</a><a href="#">Media Centre</a>
+        <a href="#">Investor Relations</a><a href="#">Jobs</a><a href="#">Ways to Watch</a>
+        <a href="#">Terms of Use</a><a href="#">Privacy</a><a href="#">Cookie Preferences</a>
+        <a href="#">Corporate Information</a><a href="#">Contact Us</a><a href="#">Speed Test</a>
+        <a href="#">Legal Notices</a><a href="#">Only on Netflix</a>
+      </div>
+      <select class="lang-select footer-lang">
+        <option>English</option>
+        <option>हिन्दी</option>
+      </select>
+      <p class="footer-copy">Netflix India</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

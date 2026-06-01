@@ -1,0 +1,194 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px 60px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.app {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 28px 28px 20px;
+}
+header h1 { font-size: 1.8rem; font-weight: 700; }
+.subtitle { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+
+/* Input */
+.input-row {
+  display: flex;
+  gap: 10px;
+  padding: 20px 20px 0;
+}
+.input-row input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e8e8e8;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-row input:focus { border-color: #667eea; }
+.input-row button {
+  padding: 12px 20px;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.input-row button:hover { background: #5a6fd6; }
+.input-row button:active { transform: scale(0.96); }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 6px;
+  padding: 16px 20px 0;
+}
+.filter-btn {
+  flex: 1;
+  padding: 8px;
+  border: 2px solid #e8e8e8;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn.active {
+  background: #667eea;
+  border-color: #667eea;
+  color: #fff;
+}
+.filter-btn:hover:not(.active) { border-color: #667eea; color: #667eea; }
+
+/* Task List */
+#taskList {
+  list-style: none;
+  padding: 12px 20px;
+  min-height: 60px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #f9f9ff;
+  border: 1.5px solid #ebebf5;
+  animation: slideIn 0.2s ease;
+  transition: opacity 0.2s;
+}
+.task-item.completed { opacity: 0.55; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom checkbox */
+.task-item input[type="checkbox"] { display: none; }
+.check-box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.task-item.completed .check-box {
+  background: #667eea;
+  border-color: #667eea;
+}
+.check-box::after {
+  content: '✓';
+  color: #fff;
+  font-size: 0.75rem;
+  display: none;
+}
+.task-item.completed .check-box::after { display: block; }
+
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #333;
+  word-break: break-word;
+  transition: all 0.2s;
+}
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  line-height: 1;
+}
+.delete-btn:hover { color: #e74c3c; background: #ffeaea; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 30px 0;
+  color: #bbb;
+  font-size: 0.9rem;
+}
+.empty-state span { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px 20px;
+  font-size: 0.82rem;
+  color: #999;
+}
+#clearBtn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+#clearBtn:hover { text-decoration: underline; }
+
+@media (max-width: 400px) {
+  header h1 { font-size: 1.4rem; }
+  .input-row button { padding: 12px 14px; }
+}

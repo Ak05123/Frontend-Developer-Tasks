@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="pokeball" />
+        <h1>Pokémon Explorer</h1>
+      </div>
+      <p class="tagline">Browse, search & filter 150 Pokémon</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Controls -->
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search Pokémon..." />
+        <button id="clearSearch" title="Clear">✕</button>
+      </div>
+      <select id="typeFilter">
+        <option value="">All Types</option>
+      </select>
+    </div>
+
+    <!-- Results info -->
+    <p id="resultsInfo" class="results-info"></p>
+
+    <!-- States -->
+    <div id="loader" class="loader" hidden>
+      <div class="spinner"></div>
+      <p>Loading Pokémon...</p>
+    </div>
+
+    <div id="errorBox" class="error-box" hidden>
+      <span>⚠️</span>
+      <p id="errorMsg"></p>
+      <button id="retryBtn">Retry</button>
+    </div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <span>😕</span>
+      <p>No Pokémon match your search.</p>
+    </div>
+
+    <!-- Grid -->
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <button id="closeModal" class="close-btn">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

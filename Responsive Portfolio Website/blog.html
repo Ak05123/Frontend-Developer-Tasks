@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevBlog – Blog Platform</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--accent:#6c63ff;--bg:#f5f5ff;--surface:#fff;--text:#1e1e2e;--muted:#888;--border:#e8e8f0;--card-shadow:0 2px 12px rgba(0,0,0,.07)}
+    [data-theme="dark"]{--bg:#0f0f1e;--surface:#1a1a2e;--text:#e8e8f0;--muted:#aaa;--border:#2a2a3e;--card-shadow:0 2px 12px rgba(0,0,0,.3)}
+    body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;min-height:100vh}
+    a{text-decoration:none;color:inherit}
+
+    /* NAV */
+    nav{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;transition:background .3s}
+    .nav-logo{font-size:1.4rem;font-weight:800;color:var(--accent)}
+    .nav-logo span{color:var(--text)}
+    .nav-right{display:flex;align-items:center;gap:14px}
+    .back-link{color:var(--muted);font-size:.85rem}
+    .back-link:hover{color:var(--accent)}
+    .theme-btn{background:var(--bg);border:2px solid var(--border);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:.85rem;color:var(--text);font-weight:600;transition:all .2s}
+    .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--accent),#a78bfa);color:#fff;padding:50px 5%;text-align:center}
+    .hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;margin-bottom:10px}
+    .hero p{opacity:.85;font-size:1.05rem}
+
+    /* LAYOUT */
+    .layout{max-width:1100px;margin:0 auto;padding:32px 5%;display:grid;grid-template-columns:1fr 300px;gap:32px}
+    @media(max-width:768px){.layout{grid-template-columns:1fr}}
+
+    /* CONTROLS */
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+    .search-box{flex:1;min-width:180px;padding:10px 16px;border:2px solid var(--border);border-radius:10px;font-size:.9rem;outline:none;background:var(--surface);color:var(--text)}
+    .search-box:focus{border-color:var(--accent)}
+    .cat-btn{padding:8px 16px;border:2px solid var(--border);border-radius:20px;background:var(--surface);font-size:.8rem;font-weight:700;cursor:pointer;color:var(--muted);transition:all .2s}
+    .cat-btn.active,.cat-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+    /* BLOG CARDS */
+    .blog-grid{display:flex;flex-direction:column;gap:20px}
+    .blog-card{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow);cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid var(--border)}
+    .blog-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(108,99,255,.15)}
+    .blog-card-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+    .blog-card-body{padding:18px}
+    .blog-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+    .cat-badge{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:20px;color:#fff;text-transform:uppercase}
+    .blog-date{font-size:.75rem;color:var(--muted)}
+    .read-time{font-size:.75rem;color:var(--muted)}
+    .blog-title{font-size:1.1rem;font-weight:800;margin-bottom:8px;line-height:1.3}
+    .blog-excerpt{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:12px}
+    .blog-footer{display:flex;align-items:center;justify-content:space-between}
+    .author{display:flex;align-items:center;gap:8px}
+    .author-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
+    .author-name{font-size:.8rem;font-weight:600}
+    .read-btn{font-size:.8rem;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:6px 12px;border-radius:6px;transition:background .2s}
+    .read-btn:hover{background:var(--bg)}
+
+    /* SIDEBAR */
+    .sidebar{display:flex;flex-direction:column;gap:20px}
+    .sidebar-card{background:var(--surface);border-radius:14px;padding:20px;border:1px solid var(--border);box-shadow:var(--card-shadow)}
+    .sidebar-card h4{font-size:.9rem;font-weight:800;margin-bottom:14px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+    .trending-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;align-items:flex-start}
+    .trending-item:last-child{border-bottom:none}
+    .trending-num{font-size:1.2rem;font-weight:900;color:var(--border);min-width:24px}
+    .trending-title{font-size:.85rem;font-weight:600;line-height:1.3}
+    .trending-title:hover{color:var(--accent)}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{padding:5px 12px;background:var(--bg);border:1px solid var(--border);border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s}
+    .tag:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .newsletter input{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:8px;font-size:.85rem;margin-bottom:10px;background:var(--surface);color:var(--text);outline:none}
+    .newsletter input:focus{border-color:var(--accent)}
+    .newsletter button{width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+
+    /* POST MODAL */
+    .post-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+    .post-overlay.show{display:flex}
+    .post-modal{background:var(--surface);border-radius:16px;width:100%;max-width:700px;margin:auto;animation:popIn .2s ease}
+    @keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+    .post-modal-header{padding:28px 28px 0}
+    .post-close{float:right;background:var(--bg);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.9rem;color:var(--text)}
+    .post-emoji{font-size:5rem;text-align:center;padding:20px 0;display:block}
+    .post-modal-body{padding:0 28px 28px}
+    .post-modal-body h2{font-size:1.6rem;font-weight:900;margin-bottom:12px;line-height:1.3}
+    .post-modal-body p{font-size:.95rem;line-height:1.8;color:var(--muted);margin-bottom:14px}
+    .post-modal-body h3{font-size:1.1rem;font-weight:800;margin:20px 0 8px;color:var(--text)}
+    .post-modal-body code{background:var(--bg);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.85rem;color:var(--accent)}
+    .post-modal-body pre{background:var(--bg);padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0;border:1px solid var(--border)}
+    .post-modal-body pre code{background:none;padding:0;color:var(--text);font-size:.85rem}
+
+    /* NO RESULTS */
+    .no-results{text-align:center;padding:60px 20px;color:var(--muted)}
+    .no-results span{font-size:3rem;display:block;margin-bottom:10px}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dev<span>Blog</span></div>
+  <div class="nav-right">
+    <a href="index.html" class="back-link">← Portfolio</a>
+    <button class="theme-btn" id="themeBtn">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>✍️ DevBlog</h1>
+  <p>Thoughts on code, design, and the web.</p>
+</div>
+
+<div class="layout">
+  <main>
+    <div class="controls">
+      <input class="search-box" id="searchBox" placeholder="🔍  Search articles..." />
+      <button class="cat-btn active" data-cat="all">All</button>
+      <button class="cat-btn" data-cat="javascript">JS</button>
+      <button class="cat-btn" data-cat="css">CSS</button>
+      <button class="cat-btn" data-cat="react">React</button>
+      <button class="cat-btn" data-cat="career">Career</button>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>🔥 Trending</h4>
+      <div id="trendingList"></div>
+    </div>
+    <div class="sidebar-card">
+      <h4>🏷️ Tags</h4>
+      <div class="tag-cloud">
+        <span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">React</span>
+        <span class="tag">Node.js</span><span class="tag">Git</span><span class="tag">API</span>
+        <span class="tag">HTML</span><span class="tag">TypeScript</span><span class="tag">UI/UX</span>
+      </div>
+    </div>
+    <div class="sidebar-card newsletter">
+      <h4>📬 Newsletter</h4>
+      <input type="email" placeholder="your@email.com" />
+      <button onclick="this.textContent='✓ Subscribed!';this.style.background='#22c55e'">Subscribe</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Post Modal -->
+<div class="post-overlay" id="postOverlay">
+  <div class="post-modal" id="postModal"></div>
+</div>
+
+<script>
+const CAT_COLORS = {javascript:'#f59e0b',css:'#6c63ff',react:'#38bdf8',career:'#22c55e'};
+
+const POSTS = [
+  {id:1,title:'Mastering JavaScript Closures',cat:'javascript',emoji:'🔐',date:'Jun 12, 2025',readTime:'5 min',author:'Akshat',excerpt:'Closures are one of the most powerful and misunderstood features in JavaScript. Learn how they work with real examples.',
+   content:`<h3>What is a Closure?</h3><p>A closure is a function that has access to its outer function's scope even after the outer function has returned. This is possible because functions in JavaScript form closures over the variables in their lexical scope.</p><h3>Practical Example</h3><pre><code>function counter() {
+  let count = 0;
+  return {
+    increment: () => ++count,
+    decrement: () => --count,
+    value: () => count
+  };
+}
+const c = counter();
+c.increment(); // 1
+c.increment(); // 2
+c.value();     // 2</code></pre><p>The inner functions <code>increment</code>, <code>decrement</code>, and <code>value</code> all share the same <code>count</code> variable through closure. This is the foundation of the module pattern in JavaScript.</p><h3>Why It Matters</h3><p>Closures enable data privacy, function factories, and are the backbone of many design patterns. Understanding them deeply will make you a significantly better JavaScript developer.</p>`},
+  {id:2,title:'CSS Grid vs Flexbox: When to Use Which',cat:'css',emoji:'🎨',date:'Jun 8, 2025',readTime:'7 min',author:'Priya',excerpt:'Both CSS Grid and Flexbox are powerful layout tools, but they solve different problems. Here\'s a clear guide on when to use each.',
+   content:`<h3>The Core Difference</h3><p>Flexbox is <strong>one-dimensional</strong> — it handles layout in a single direction (row or column). CSS Grid is <strong>two-dimensional</strong> — it handles both rows and columns simultaneously.</p><h3>Use Flexbox When...</h3><p>You're aligning items in a single row or column. Navigation bars, button groups, centering content — these are all perfect Flexbox use cases.</p><pre><code>.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}</code></pre><h3>Use Grid When...</h3><p>You need a full page layout, a card grid, or any two-dimensional structure. Grid gives you precise control over both axes.</p><pre><code>.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+}</code></pre><p>The golden rule: use Grid for the overall page layout, use Flexbox for the components within it.</p>`},
+  {id:3,title:'React Hooks You Should Know in 2025',cat:'react',emoji:'⚛️',date:'Jun 3, 2025',readTime:'8 min',author:'Akshat',excerpt:'Beyond useState and useEffect — these React hooks will level up your component architecture and performance.',
+   content:`<h3>useCallback & useMemo</h3><p>These hooks prevent unnecessary re-renders by memoizing functions and values. Use them when passing callbacks to child components or computing expensive values.</p><pre><code>const handleClick = useCallback(() => {
+  doSomething(id);
+}, [id]);
+
+const expensiveValue = useMemo(() => {
+  return computeExpensive(data);
+}, [data]);</code></pre><h3>useReducer</h3><p>When state logic becomes complex, <code>useReducer</code> is cleaner than multiple <code>useState</code> calls. It follows the Redux pattern at the component level.</p><h3>useRef</h3><p>Beyond DOM references, <code>useRef</code> is perfect for storing mutable values that don't trigger re-renders — like timers, previous values, or animation frames.</p>`},
+  {id:4,title:'How I Got My First Dev Job in 6 Months',cat:'career',emoji:'💼',date:'May 28, 2025',readTime:'10 min',author:'Rahul',excerpt:'From zero coding experience to a full-time frontend developer role. Here\'s the exact roadmap I followed.',
+   content:`<h3>Month 1-2: The Fundamentals</h3><p>I started with HTML, CSS, and vanilla JavaScript. No frameworks, no shortcuts. I built 10 small projects — a calculator, a to-do list, a weather app. Each one taught me something new.</p><h3>Month 3-4: Going Deeper</h3><p>I picked up React and started building more complex projects. I also learned Git properly — not just <code>git add .</code> and <code>git commit</code>, but branching, merging, and pull requests.</p><h3>Month 5: Portfolio & Applications</h3><p>I built a portfolio with 5 solid projects, each with a live demo and clean code on GitHub. I applied to 40 companies in 3 weeks.</p><h3>Month 6: The Offer</h3><p>After 8 interviews, I got 2 offers. The key differentiator? I could explain my code clearly and had real projects to show. Build things. Ship things. That's the only path.</p>`},
+  {id:5,title:'Building Accessible Web Apps',cat:'css',emoji:'♿',date:'May 20, 2025',readTime:'6 min',author:'Priya',excerpt:'Accessibility isn\'t an afterthought — it\'s a core part of good web development. Here\'s how to get it right from the start.',
+   content:`<h3>Why Accessibility Matters</h3><p>Over 1 billion people worldwide have some form of disability. Building accessible apps isn't just ethical — it's good business and often legally required.</p><h3>The Basics</h3><p>Start with semantic HTML. Use <code>&lt;button&gt;</code> for buttons, <code>&lt;nav&gt;</code> for navigation, <code>&lt;main&gt;</code> for main content. Screen readers depend on this structure.</p><pre><code><!-- Bad -->
+&lt;div onclick="submit()"&gt;Submit&lt;/div&gt;
+
+<!-- Good -->
+&lt;button type="submit"&gt;Submit&lt;/button&gt;</code></pre><h3>ARIA Labels</h3><p>When semantic HTML isn't enough, use ARIA attributes to provide context. But remember: the first rule of ARIA is don't use ARIA if you can use native HTML instead.</p>`},
+  {id:6,title:'Async JavaScript: Promises to Async/Await',cat:'javascript',emoji:'⏳',date:'May 15, 2025',readTime:'9 min',author:'Akshat',excerpt:'The evolution of asynchronous JavaScript — from callbacks to Promises to the clean async/await syntax we use today.',
+   content:`<h3>The Callback Hell Problem</h3><p>Early JavaScript handled async operations with nested callbacks. This led to deeply nested, hard-to-read code known as "callback hell".</p><h3>Promises to the Rescue</h3><pre><code>fetch('/api/user')
+  .then(res => res.json())
+  .then(user => fetch('/api/posts?userId=' + user.id))
+  .then(res => res.json())
+  .then(posts => console.log(posts))
+  .catch(err => console.error(err));</code></pre><h3>Async/Await: The Clean Way</h3><pre><code>async function getUserPosts() {
+  try {
+    const userRes = await fetch('/api/user');
+    const user = await userRes.json();
+    const postsRes = await fetch('/api/posts?userId=' + user.id);
+    const posts = await postsRes.json();
+    return posts;
+  } catch (err) {
+    console.error(err);
+  }
+}</code></pre><p>Async/await is syntactic sugar over Promises. It makes asynchronous code read like synchronous code, dramatically improving readability.</p>`},
+];
+
+let activeCategory = 'all';
+let searchQuery = '';
+
+function renderPosts(){
+  const grid = document.getElementById('blogGrid');
+  const filtered = POSTS.filter(p=>{
+    const matchCat = activeCategory==='all'||p.cat===activeCategory;
+    const matchSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase())||p.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCat && matchSearch;
+  });
+  grid.innerHTML = filtered.length ? filtered.map(p=>`
+    <div class="blog-card" onclick="openPost(${p.id})">
+      <div class="blog-card-img" style="background:${CAT_COLORS[p.cat]}22">${p.emoji}</div>
+      <div class="blog-card-body">
+        <div class="blog-meta">
+          <span class="cat-badge" style="background:${CAT_COLORS[p.cat]}">${p.cat}</span>
+          <span class="blog-date">📅 ${p.date}</span>
+          <span class="read-time">⏱ ${p.readTime} read</span>
+        </div>
+        <h2 class="blog-title">${p.title}</h2>
+        <p class="blog-excerpt">${p.excerpt}</p>
+        <div class="blog-footer">
+          <div class="author">
+            <div class="author-avatar">${p.author[0]}</div>
+            <span class="author-name">${p.author}</span>
+          </div>
+          <button class="read-btn">Read More →</button>
+        </div>
+      </div>
+    </div>`).join('') :
+    `<div class="no-results"><span>📭</span><p>No articles found.</p></div>`;
+}
+
+function renderTrending(){
+  const list = document.getElementById('trendingList');
+  list.innerHTML = POSTS.slice(0,4).map((p,i)=>`
+    <div class="trending-item" onclick="openPost(${p.id})">
+      <span class="trending-num">0${i+1}</span>
+      <span class="trending-title">${p.title}</span>
+    </div>`).join('');
+}
+
+function openPost(id){
+  const p = POSTS.find(x=>x.id===id);
+  document.getElementById('postModal').innerHTML=`
+    <div class="post-modal-header">
+      <button class="post-close" onclick="document.getElementById('postOverlay').classList.remove('show')">✕</button>
+      <span class="cat-badge" style="background:${CAT_COLORS[p.cat]};padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:800;color:#fff">${p.cat}</span>
+    </div>
+    <span class="post-emoji">${p.emoji}</span>
+    <div class="post-modal-body">
+      <h2>${p.title}</h2>
+      <div style="display:flex;gap:12px;margin-bottom:20px;font-size:.8rem;color:var(--muted)">
+        <span>📅 ${p.date}</span><span>⏱ ${p.readTime} read</span><span>✍️ ${p.author}</span>
+      </div>
+      ${p.content}
+    </div>`;
+  document.getElementById('postOverlay').classList.add('show');
+}
+
+document.getElementById('postOverlay').addEventListener('click',e=>{
+  if(e.target===document.getElementById('postOverlay')) document.getElementById('postOverlay').classList.remove('show');
+});
+
+// Theme toggle
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{
+  const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', isDark?'light':'dark');
+  themeBtn.textContent = isDark ? '🌙 Dark' : '☀️ Light';
+});
+
+// Filters
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory=btn.dataset.cat;
+    renderPosts();
+  });
+});
+document.getElementById('searchBox').addEventListener('input',e=>{searchQuery=e.target.value;renderPosts()});
+
+renderPosts();
+renderTrending();
+</script>
+</body>
+</html>
